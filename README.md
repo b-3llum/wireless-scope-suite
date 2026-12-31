@@ -39,3 +39,16 @@ The detection core (feature schema, hybrid-rule weights/thresholds, RAIM) is kep
 identical snake_case JSON keys, enum wire values, and rule codes — so a given sample yields
 the same verdict whatever collector recorded it. The Swift port ships 15 parity tests that
 assert this match against the Rust reference.
+
+## Releases & builds
+
+Each repo publishes a `v0.1.0` release:
+
+- **wireless-scope** / **wireless-scope-mac** — prebuilt **universal** macOS binaries
+  (arm64 + x86_64). Unsigned, so Gatekeeper needs a right-click → Open (or
+  `xattr -dr com.apple.quarantine`).
+- **wifi-sentinel-android** — a prebuilt **debug-signed APK** (minSdk 26). The repo also
+  checks in its **Gradle wrapper** (pinned to Gradle 8.9), so `./gradlew assembleDebug`
+  builds on a fresh clone — no wrapper regeneration or Android Studio sync needed; you only
+  supply a `local.properties` with `sdk.dir=` (JDK 17, SDK platform-35 + build-tools 35.0.0).
+- **pocket-claude** — `firmware.bin` for the M5 Cardputer.
